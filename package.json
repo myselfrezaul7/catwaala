@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "check:context": "node scripts/check-context.mjs",
+    "verify": "npm run check:context && npm run typecheck && npm run build",
+    "setup:hooks": "git config core.hooksPath .githooks"
   },
   "dependencies": {
     "@ducanh2912/next-pwa": "^10.2.9",

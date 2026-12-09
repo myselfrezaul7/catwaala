@@ -1039,3 +1039,40 @@ Keep these files, configurations, and styles exactly as they are unless a specif
   - `PageTransition.tsx`: Added `duration: 0.15, ease: [0.16, 1, 0.3, 1]` with `willChange: "opacity, transform", transform: "translateZ(0)"`.
   - `next.config.mjs`: Added modern image formats (`avif`, `webp`), `optimizePackageImports`, `poweredByHeader: false`, and `compiler.removeConsole` in production.
 - **Done when**: Page switches execute on the compositor layer and build passes with 0 errors.
+
+---
+
+## Phase 7: 5-Layer Progressive-Disclosure AI Context Architecture
+
+### Task `CTX-01` [DONE]: Layer 1 Universal Root Router & Cross-Agent Shims
+- **Files**: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/00-core.mdc`
+- **What changed**: Created concise canonical `AGENTS.md` (<= 120 lines / <= 6,500 bytes, ~946 tokens) with active Firebase stack vs. unused Supabase caveats, verification commands, non-negotiable security/120Hz invariants, and progressive-disclosure routing table, plus thin <= 15-line pointer shims for Claude Code, Antigravity/Gemini, GitHub Copilot, and Cursor.
+- **Done when**: Any AI coding agent understands Catwaala on turn 1 within minimal token budget.
+
+---
+
+### Task `CTX-02` [DONE]: Layer 2 Scoped Directory Context (`src/*/AGENTS.md`)
+- **Files**: `src/app/AGENTS.md`, `src/components/AGENTS.md`, `src/services/AGENTS.md`
+- **What changed**: Added subsystem-scoped rules for App Router layout/middleware/admin routes, UI components/120Hz/watermark assets, and Firebase services/validation invariants.
+- **Done when**: Subsystem agents load localized rules on demand without duplicating root prose.
+
+---
+
+### Task `CTX-03` [DONE]: Layer 3 Deep Domain Specs (`docs/context/*.md`)
+- **Files**: `docs/context/architecture.md`, `docs/context/firebase-and-security.md`, `docs/context/ui-and-performance.md`, `docs/context/vet-directory.md`
+- **What changed**: Documented full route/provider inventory, complete `firestore.rules` & `storage.rules` contracts, CSP & sanitization specs, 120Hz+ compositor engineering rules, dual-theme watermark logos, and the 64-district Bangladesh veterinary directory contract.
+- **Done when**: Deep technical reference docs exist behind Layer 1 pointers.
+
+---
+
+### Task `CTX-04` [DONE]: Layer 4 Task Playbooks & Glob-Scoped Cursor Rules
+- **Files**: `.agents/skills/add-feature-route/SKILL.md`, `.agents/skills/update-vet-directory/SKILL.md`, `.agents/skills/release-and-verify/SKILL.md`, `.cursor/rules/10-services.mdc`, `.cursor/rules/20-ui-performance.mdc`, `.cursor/rules/30-vet-directory.mdc`
+- **What changed**: Created on-demand step-by-step skills and glob-triggered Cursor rules with zero Turn-1 body cost.
+- **Done when**: Reusable task workflows load only when triggered by matching tasks or files.
+
+---
+
+### Task `CTX-05` [DONE]: Layer 5 Automated Freshness & Anti-Drift Verification
+- **Files**: `scripts/check-context.mjs`, `package.json`, `.githooks/pre-commit`, `.github/workflows/context-freshness.yml`
+- **What changed**: Implemented zero-dependency drift detector checking Layer 1 size/token limits, required 5-layer inventory, broken relative links/dead repo paths, undocumented services/routes/Firestore collections, and duplicate clinic IDs in `src/data/vets.ts`, wired into `npm run check:context`, `npm run verify`, pre-commit hook, and GitHub Actions CI.
+- **Done when**: `npm run check:context`, `npx tsc --noEmit`, and `npm run build` all pass with 0 errors.

@@ -1,0 +1,17 @@
+---
+description: Catwaala 64-district Bangladesh Veterinary Directory data & UI guidelines.
+globs:
+  - "src/data/vets.ts"
+  - "src/services/VetService.ts"
+  - "src/components/vet/**/*.tsx"
+  - "src/app/find-vet/**/*.tsx"
+alwaysApply: false
+---
+
+# Veterinary Directory Context
+
+Read `docs/context/vet-directory.md` and `.agents/skills/update-vet-directory/SKILL.md`.
+Key invariants:
+- Keep all clinic `id` values unique in `src/data/vets.ts` and preserve all 64 districts across 8 divisions.
+- Use verified `+880...` numbers or DLS helpline `16358` (no placeholder numbers).
+- Preserve `VetService.ts` smart merging + deduplication and keep `layout` disabled on the 97-card grid in `VetFinder.tsx`.

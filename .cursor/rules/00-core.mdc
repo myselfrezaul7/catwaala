@@ -1,0 +1,13 @@
+---
+description: Catwaala core router (Layer 1) — points Cursor to the 5-layer progressive-disclosure context system.
+alwaysApply: true
+---
+
+# Catwaala Core Context Pointer
+
+Read `AGENTS.md` at the repository root before making edits. It is the canonical single source of truth for stack, commands, non-negotiable security/120Hz invariants, and progressive-disclosure routing across:
+
+- **Layer 2**: `src/app/AGENTS.md`, `src/components/AGENTS.md`, `src/services/AGENTS.md`
+- **Layer 3**: `docs/context/*.md`
+- **Layer 4**: `.agents/skills/*/SKILL.md` and `.cursor/rules/10-30*.mdc`
+- **Layer 5**: `npm run check:context` (`scripts/check-context.mjs`)

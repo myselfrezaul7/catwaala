@@ -1,0 +1,16 @@
+---
+description: Catwaala UI styling, dual-theme watermark branding, and 120Hz+ compositor rules.
+globs:
+  - "src/components/**/*.tsx"
+  - "src/app/globals.css"
+  - "tailwind.config.ts"
+alwaysApply: false
+---
+
+# UI & 120Hz+ Performance Context
+
+Read `src/components/AGENTS.md` and `docs/context/ui-and-performance.md`.
+Key invariants:
+- Preserve 120Hz frame budgets: use `ease-fluid`, composite-only transitions, and `backdrop-blur-md backdrop-saturate-150`.
+- Never combine CSS `transition-all` with Framer Motion `whileHover`/`whileTap`, and never put `layout` on large card grids.
+- Render both `public/assets/catwaala-watermark-dark.png` (`dark:hidden`) and `public/assets/catwaala-watermark-light.png` (`hidden dark:block`) for brand logos.

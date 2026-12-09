@@ -1,0 +1,23 @@
+name: Context Freshness Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check-context:
+    name: Verify 5-Layer AI Context Sync
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run 5-layer context & anti-drift verification
+        run: node scripts/check-context.mjs

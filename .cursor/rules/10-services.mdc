@@ -1,0 +1,18 @@
+---
+description: Catwaala Firebase services, Zod validation, rate-limiting, and Firestore/Storage security rules.
+globs:
+  - "src/services/**/*.ts"
+  - "src/lib/**/*.ts"
+  - "firestore.rules"
+  - "storage.rules"
+alwaysApply: false
+---
+
+# Services & Security Context
+
+Read `src/services/AGENTS.md` and `docs/context/firebase-and-security.md`.
+Key invariants:
+- Use Firebase (`src/utils/firebase.ts`); never re-introduce Supabase.
+- Sanitize strings with `sanitizeInput()` and validate with `src/lib/validation.ts` Zod schemas + `isSafeUrl()`.
+- Apply client rate limiting (`src/lib/rate-limit.ts`) on user-submitted mutations.
+- Mirror any new collection/upload path in `firestore.rules` / `storage.rules` and document it in `docs/context/firebase-and-security.md`, then run `npm run check:context`.
