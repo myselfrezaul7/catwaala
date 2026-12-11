@@ -48,9 +48,9 @@ All upload paths enforce `isImage()` (`image/*`) and `isUnderSizeLimit(5)` (5 MB
 
 ---
 
-## 4. Validation, Sanitization & CSP (`src/lib/validation.ts`, `src/middleware.ts`)
+## 4. Validation, Sanitization & CSP (`src/lib/validation.ts`, `next.config.mjs`)
 
 - **`sanitizeInput(input)`**: Strips HTML tags (`<[^>]*>?`) and non-printable control chars while preserving `'`, `"`, `/`, and `&` so React JSX does not display double-escaped entities (`&#039;`).
 - **`isSafeUrl(url)` & `SafeUrlSchema`**: Decodes URI, blocks `javascript:`, `data:`, `vbscript:` (including entity-obfuscated `&colon;`), and accepts **only** `http:` and `https:` URLs (max 500 chars).
 - **Zod Schemas**: `ReportSchema`, `MemorialSchema`, `ProfileUpdateSchema`, `AdoptionApplicationSchema`, `VolunteerApplicationSchema`.
-- **Middleware Security Headers (`src/middleware.ts`)**: Generates a per-request CSP + `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy` (`camera=(self), microphone=(), geolocation=(self)`), and HSTS. Any newly integrated third-party API, CDN, OAuth frame, or map/image host **must** be added both in `src/middleware.ts` and (for `next/image`) `next.config.mjs`.
+- **Edge Security Headers (`next.config.mjs`)**: Serves static `Content-Security-Policy` + `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy` (`camera=(self), microphone=(), geolocation=(self)`), and HSTS directly via Vercel Edge CDN (`async headers()`). Any newly integrated third-party API, CDN, OAuth frame, or map/image host **must** be added both in `next.config.mjs` CSP and (for `next/image`) `images.remotePatterns`.

@@ -2,9 +2,23 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CatService } from "@/services/CatService";
 import { CatDetailClient } from "@/components/adopt/CatDetailClient";
+import { cats as seedCats } from "@/data/cats";
 
-// Revalidate page data every 60 seconds (ISR)
-export const revalidate = 60;
+// Revalidate page data every 1 hour (ISR)
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+    const ids = new Set<string>(seedCats.map((c) => c.id));
+    try {
+        const dbCats = await CatService.getAll();
+        for (const cat of dbCats) {
+            if (cat.id) ids.add(cat.id);
+        }
+    } catch {
+        // Fallback to seed cat IDs when offline or Firestore unavailable at build time
+    }
+    return Array.from(ids).map((id) => ({ id }));
+}
 
 interface Props {
     params: Promise<{ id: string }>;

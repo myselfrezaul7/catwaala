@@ -4,7 +4,7 @@
 
 - **Stack**: Next.js 15 (App Router, `src/`), React 18, TypeScript (strict), Tailwind CSS, Framer Motion, `@ducanh2912/next-pwa`.
 - **Active Backend**: **Firebase** (`src/utils/firebase.ts` — Auth, Firestore, Storage, Remote Config, Analytics) + Web3Forms (`src/lib/web3forms.ts`) + reCAPTCHA.
-- **Legacy Caveat**: Root `supabase_schema.sql`, `supabase_updates.sql`, `seed.sql`, `.env.local.example`, and commented code in `src/app/auth/callback/route.ts` are **unused legacy Supabase remnants**. Never query or re-enable Supabase.
+- **Legacy Caveat**: Root `supabase_schema.sql`, `supabase_updates.sql`, `seed.sql`, and `.env.local.example` are **unused legacy Supabase remnants** (`/auth/callback` is an Edge redirect in `next.config.mjs`). Never query or re-enable Supabase.
 
 ## Commands
 
@@ -21,7 +21,7 @@
 
 1. **Input Safety**: Validate and sanitize all user writes via `src/lib/validation.ts` (`sanitizeInput` strips HTML/control chars without entity-encoding `'`, `"`, `/`, `&`; `isSafeUrl` permits `http:`/`https:` only) and `src/lib/rate-limit.ts`.
 2. **Security Rules & Admin**: `firestore.rules` and `storage.rules` are default-deny. Admin privilege requires `role === 'admin'` or email `catwaala@gmail.com` / `admin@catwaala.com` (mirrored in `src/app/admin/layout.tsx`).
-3. **CSP & Image Hosts**: Any new external script, connect, frame, font, or image domain MUST be added to `src/middleware.ts` CSP and (for `next/image`) `next.config.mjs`.
+3. **CSP & Image Hosts**: Static CSP, security headers, and static redirects live in `next.config.mjs` (0-CPU Edge CDN; never re-introduce global `middleware.ts`). Any new external domain MUST be added to `next.config.mjs` CSP and (for `next/image`) `remotePatterns`.
 4. **120Hz+ Compositor Performance**: Use `ease-fluid` (`tailwind.config.ts`), `backdrop-blur-md backdrop-saturate-150`, and compositor-only (`transform`, `opacity`) transitions. Never put `transition-all` on Framer Motion nodes or `layout` on large grids (`src/components/vet/VetFinder.tsx`).
 5. **Dual-Theme Branding**: Always render both `public/assets/catwaala-watermark-dark.png` (`dark:hidden`) and `public/assets/catwaala-watermark-light.png` (`hidden dark:block`) so the watermark is crisp in Light and Dark mode.
 6. **Git Discipline**: Use `[T3: short description]` commit messages, never force push, and always report exact commit/push status.
@@ -32,7 +32,7 @@ Load deeper layers **only** for the subsystem you are touching:
 
 | Task Scope | Load First (Layer 2 / 4) | Deep Spec (Layer 3) |
 | :--- | :--- | :--- |
-| App Router pages, layouts, middleware, admin guard | `src/app/AGENTS.md` | `docs/context/architecture.md` |
+| App Router pages, layouts, Edge headers/redirects, admin guard | `src/app/AGENTS.md` | `docs/context/architecture.md` |
 | UI components, 120Hz motion, themes, brand logos, i18n | `src/components/AGENTS.md` | `docs/context/ui-and-performance.md` |
 | Firebase services, validation, rate limits, security rules | `src/services/AGENTS.md` | `docs/context/firebase-and-security.md` |
 | Veterinary directory (`64` districts, `VetService`, helpline `16358`) | `.agents/skills/update-vet-directory/SKILL.md` | `docs/context/vet-directory.md` |

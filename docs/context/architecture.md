@@ -13,7 +13,7 @@
 | Maps & 3D | Leaflet / `react-leaflet` (location picker), Three.js (`src/components/3d/`) | 3D Rainbow Bridge canvas on `/memorial` |
 | PWA & Hosting | `@ducanh2912/next-pwa`, Vercel (`vercel.json`), Firebase config (`firebase.json`) | PWA disabled in `NODE_ENV === "development"` (`next.config.mjs`) |
 
-> **Important Legacy Warning**: `supabase_schema.sql`, `supabase_updates.sql`, `seed.sql`, `.env.local.example`, and commented code in `src/app/auth/callback/route.ts` are **unused legacy Supabase artifacts**. All active persistence uses Firebase.
+> **Important Legacy Warning**: `supabase_schema.sql`, `supabase_updates.sql`, `seed.sql`, and `.env.local.example` are **unused legacy Supabase artifacts** (`/auth/callback` redirects to `/` via Edge `redirects()` in `next.config.mjs`). All active persistence uses Firebase.
 
 ---
 
@@ -25,7 +25,7 @@
 | :--- | :--- | :--- |
 | `/` | `src/app/page.tsx` | Hero (newborn kitten portrait), `SuccessStories`, `PromoPetBhai`, `HomepageStats`, CTA |
 | `/adopt` | `src/app/adopt/page.tsx` | Adoption showcase & community portal (`src/components/adopt/AdoptPageContent.tsx`) |
-| `/adopt/[id]` | `src/app/adopt/[id]/page.tsx` (+ `opengraph-image.tsx`) | Individual cat profile with seed/Firestore fallback and dynamic OG image |
+| `/adopt/[id]` | `src/app/adopt/[id]/page.tsx` (+ `opengraph-image.tsx`) | Individual cat profile (`●` SSG + 1h ISR / 24h OG ISR via `generateStaticParams()`) |
 | `/adoption-form` | `src/app/adoption-form/page.tsx` | Printable A4 adoption application with watermark |
 | `/community` | `src/app/community/page.tsx` | Community updates & rescue stories |
 | `/dashboard` | `src/app/dashboard/page.tsx` | User dashboard (saved favorites, reports, memorials) |
@@ -37,10 +37,9 @@
 | `/profile` | `src/app/profile/page.tsx` | User profile & avatar management (`ProfileService.ts`) |
 | `/quiz` | `src/app/quiz/page.tsx` | Cat matchmaker quiz (`src/data/quiz.ts`) |
 | `/report` | `src/app/report/page.tsx` | Stray rescue report form with Leaflet `LocationPicker` & photo upload |
-| `/resources/[slug]` | `src/app/resources/[slug]/page.tsx` (+ `layout.tsx`) | Markdown care guides (`src/data/resources.ts`) |
+| `/resources/[slug]` | `src/app/resources/[slug]/page.tsx` (+ `layout.tsx`) | Markdown care guides (`●` SSG via `generateStaticParams()`, client UI in `src/components/resources/ResourceDetailClient.tsx`) |
 | `/signup` | `src/app/signup/page.tsx` | Registration entry |
 | `/volunteer` | `src/app/volunteer/page.tsx` | Volunteer registration (`VolunteerService.ts`) |
-| `/auth/callback` | `src/app/auth/callback/route.ts` | Legacy OAuth callback stub redirecting to `/` |
 
 ### Admin Console Routes (`/admin/*`)
 

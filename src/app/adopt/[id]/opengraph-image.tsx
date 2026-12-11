@@ -1,7 +1,13 @@
 import { ImageResponse } from "next/og";
 import { CatService } from "@/services/CatService";
+import { cats as seedCats } from "@/data/cats";
 
 export const runtime = "nodejs";
+export const revalidate = 86400;
+
+export function generateStaticParams() {
+    return seedCats.map((c) => ({ id: c.id }));
+}
 
 export const alt = "Adopt Cat | Catwaala";
 export const size = {

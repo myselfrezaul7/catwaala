@@ -1076,3 +1076,40 @@ Keep these files, configurations, and styles exactly as they are unless a specif
 - **Files**: `scripts/check-context.mjs`, `package.json`, `.githooks/pre-commit`, `.github/workflows/context-freshness.yml`
 - **What changed**: Implemented zero-dependency drift detector checking Layer 1 size/token limits, required 5-layer inventory, broken relative links/dead repo paths, undocumented services/routes/Firestore collections, and duplicate clinic IDs in `src/data/vets.ts`, wired into `npm run check:context`, `npm run verify`, pre-commit hook, and GitHub Actions CI.
 - **Done when**: `npm run check:context`, `npx tsc --noEmit`, and `npm run build` all pass with 0 errors.
+
+---
+
+## Phase 8: Vercel Fluid Active CPU Optimization (Edge Headers & SSG/ISR)
+
+### Task `CPU-01` [DONE]: Move Static CSP & Redirects to Edge CDN (`next.config.mjs`)
+- **Files**: `next.config.mjs` (added CSP + `redirects()`), deleted `src/middleware.ts` & `src/app/auth/callback/route.ts`
+- **What changed**: Moved static `Content-Security-Policy` headers and `/auth/callback` / `/resources/local-vet-directory` redirects to `next.config.mjs` so Vercel Edge CDN serves them at 0 Fluid CPU cost, eliminating global `ƒ Middleware`.
+- **Done when**: `npm run build` shows zero `ƒ Middleware` bundle.
+
+---
+
+### Task `CPU-02` [DONE]: Convert `/resources/[slug]` to Pure SSG (`●`)
+- **Files**: `src/components/resources/ResourceDetailClient.tsx`, `src/app/resources/[slug]/page.tsx`
+- **What changed**: Split interactive scroll/share UI into `"use client"` `ResourceDetailClient.tsx` and added `dynamicParams = false` + `generateStaticParams()` to `src/app/resources/[slug]/page.tsx`.
+- **Done when**: `/resources/[slug]` compiles as `●` (SSG) in Next.js build output.
+
+---
+
+### Task `CPU-03` [DONE]: Pre-Render & Cache `/adopt/[id]` + OpenGraph Images
+- **Files**: `src/app/adopt/[id]/page.tsx`, `src/app/adopt/[id]/opengraph-image.tsx`
+- **What changed**: Raised ISR `revalidate` from `60` to `3600` on `/adopt/[id]`, added `generateStaticParams()` using seed + Firestore cat IDs, and added `revalidate = 86400` + `generateStaticParams()` to `opengraph-image.tsx`.
+- **Done when**: Both routes compile as `●` (SSG/ISR) with zero per-minute rebuild churn.
+
+---
+
+### Task `CPU-04` [DONE]: Harden Bot/Crawler Disallows & Sitemap Cache
+- **Files**: `src/app/robots.ts`, `src/app/sitemap.ts`
+- **What changed**: Expanded `robots.ts` `disallow` to block crawler traps (`/login`, `/signup`, `/auth/`, `/api/`, `/find-vet?*`, `/adopt?*`) and added `export const revalidate = 86400;` to `sitemap.ts`.
+- **Done when**: `robots.txt` and `sitemap.xml` stay static/cached cleanly.
+
+---
+
+### Task `CPU-05` [DONE]: Context Sync, Build Verification & Git Push
+- **Files**: `AGENTS.md`, `src/app/AGENTS.md`, `src/components/AGENTS.md`, `docs/context/architecture.md`, `docs/context/firebase-and-security.md`, `.agents/skills/add-feature-route/SKILL.md`
+- **What changed**: Synced all 5-layer context docs with zero dead paths and verified `check:context`, `typecheck`, `lint`, and `build`.
+- **Done when**: Build shows zero `ƒ Middleware` and zero `ƒ` dynamic routes, and changes are committed and pushed to `origin/main`.

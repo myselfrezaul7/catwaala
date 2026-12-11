@@ -8,7 +8,7 @@
 - `layout/`: `Header.tsx`, `Footer.tsx`, `MobileBottomNav.tsx`, `PageTransition.tsx`, `PetBhaiBanner.tsx`, `PWAInstallPrompt.tsx`.
 - `home/`: `Hero.tsx`, `SuccessStories.tsx`, `PromoPetBhai.tsx`, `HomepageStats.tsx`.
 - `shared/`: `PetCard.tsx`, `EmergencyFAB.tsx`, `LocationPicker.tsx`, `ShareModal.tsx`, `SkeletonCard.tsx`, `DataErrorState.tsx`.
-- Domain folders: `3d/`, `admin/`, `adopt/`, `dashboard/`, `donate/`, `memorial/`, `report/`, `theme/`, `vet/`, `volunteer/`.
+- Domain folders: `3d/`, `admin/`, `adopt/`, `dashboard/`, `donate/`, `memorial/`, `report/`, `resources/`, `theme/`, `vet/`, `volunteer/`.
 
 ## 120Hz+ & Compositor Rules
 

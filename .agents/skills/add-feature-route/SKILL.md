@@ -16,7 +16,7 @@ Read `src/app/AGENTS.md` and `docs/context/architecture.md` first.
 - Add any new data client in `src/services/<Name>Service.ts` using Firebase (`src/utils/firebase.ts`).
 - Define Zod schemas in `src/lib/validation.ts`, call `sanitizeInput()` on strings, validate external URLs with `isSafeUrl()` / `SafeOptionalUrlSchema`, and guard submissions with `src/lib/rate-limit.ts`.
 - If adding a Firestore collection or Storage prefix, update `firestore.rules` / `storage.rules` explicitly (default-deny applies).
-- If calling or embedding a new external host, add it to `src/middleware.ts` CSP and `next.config.mjs` `images.remotePatterns`.
+- If calling or embedding a new external host, add it to `next.config.mjs` CSP (`async headers()`) and `images.remotePatterns` (avoid introducing global `middleware.ts` unless server request mutation is truly required).
 
 ## 3. UI, i18n & 120Hz Compositor Compliance
 - Keep bottom mobile padding (`pb-24 md:pb-0` already in `src/app/layout.tsx`), use `ease-fluid`, and avoid combining CSS `transition-all` with Framer Motion `whileHover`.

@@ -5,7 +5,18 @@ export default function robots(): MetadataRoute.Robots {
         rules: {
             userAgent: "*",
             allow: "/",
-            disallow: ["/private/", "/admin/", "/profile/", "/dashboard/"],
+            disallow: [
+                "/private/",
+                "/admin/",
+                "/profile/",
+                "/dashboard/",
+                "/login",
+                "/signup",
+                "/auth/",
+                "/api/",
+                "/find-vet?*",
+                "/adopt?*",
+            ],
         },
         sitemap: "https://www.catwaala.com/sitemap.xml",
     };
